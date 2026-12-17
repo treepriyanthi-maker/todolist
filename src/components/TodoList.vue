@@ -7,6 +7,12 @@ defineProps({
     required: true,
   },
 })
+
+const emit = defineEmits(['delete'])
+
+const deleteTodo = (id) => {
+  emit('delete', id)
+}
 </script>
 
 <template>
@@ -14,7 +20,9 @@ defineProps({
     <TodoItem
       v-for="todo in todos"
       :key="todo.id"
+      :id="todo.id"
       :title="todo.title"
+      @delete="deleteTodo"
     />
   </div>
 </template>

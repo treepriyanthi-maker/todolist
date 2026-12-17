@@ -18,6 +18,10 @@ const addTodo = (title) => {
     title: title.trim(),
   })
 }
+
+const deleteTodo = (id) => {
+  todos.value = todos.value.filter((todo) => todo.id !== id)
+}
 </script>
 
 <template>
@@ -25,7 +29,7 @@ const addTodo = (title) => {
     <section class="todo-card">
       <TodoHeader />
       <TodoInput @add="addTodo" />
-      <TodoList :todos="todos" />
+      <TodoList :todos="todos" @delete="deleteTodo" />
     </section>
   </main>
 </template>
