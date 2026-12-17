@@ -1,6 +1,6 @@
 <template>
   <header class="todo-header">
-    <h1>待办事项2</h1>
+    <h1>待办事项</h1>
   </header>
 </template>
 
